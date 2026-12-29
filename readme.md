@@ -17,7 +17,7 @@ Start mogelijkheden (let op case sensitive)
 
 ## MCDTK tool (verzamelen van Dicom bestanden)
 Op laptop installeren DCMTK
--  op 32 bits systeem werkt de 3.60 versie prima
+-  op 32 bits systeem werkt de 3.60 versie prima, dit is hier te downloaden https://dicom.offis.de/download/dcmtk/dcmtk360/bin/
 
 Te nemen stappen
 Via CMD (elke keer opnieuw uitvoeren)
@@ -47,9 +47,7 @@ Bij exporteren worden 3 dicom bestanden weggeschreven in c:\dicom_test (dit zou 
 
 ## Configuratie paden
 In het .ini bestand staan de configuratie padden van het verstuur programma
-
-
-
+Voor het het converteren zijn mdb-tools nodig voor windows zijn ze hier te downloaden https://github.com/lsgunth/mdbtools-win
 
 
 

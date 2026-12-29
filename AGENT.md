@@ -33,3 +33,21 @@
 - Behoud de modulaire scheiding tussen GUI (`gui.py`), orkestratie (`pipeline.py`) en I/O (`uploader.py`, `converter_dicom.py`).
 - Controleer bij wijzigingen aan `AppConfig` altijd backwards-compatibility met bestaande `config.ini`-bestanden (defaults/fallbacks).
 - Verifieer na wijzigingen: syntax/imports, een testrun met meerdere DICOM's met gelijk prefix, en de build (`pyinstaller`).
+
+## Dicom to PNG
+ - Indien afbeelding hoogte minder is dan 1500 moet de afbeelding bijgesneden worden -> crop_box = (11, 174, 1170, 1060)
+ - Volgende velden moeten uit Dicom worden uitgelezen: PatientName, PatientID, PatientBirthDate, BodyPartExamined, SOPInstanceUID, AccessionNumber, Modality, StudyDate, StudyTime
+ - De uitgelezen Dicom data moet geplaats worden in 'metadata' hetgeen moet worden meegstuurd naar de server.
+
+## mdb naar CSV naar json
+- Belangrijke velden uit mdb zijn:
+    - ScanAnalysis: SCAN_DATE, K, D0
+    - PATIENT: LAST_NAME, BIRTHDATE, SEX, HEIGHT, WEIGHT, ETHNICITY, IDENTIFIER1, IDENTIFIER2
+    - HIP: NECK_AREA, NECK_BMC, TROCH_AREA, TROCH_BMC, INTER_AREA, INTER_BMC, HTOT_AREA, HTOT_BMC, ROI_TYPE
+    - SPINE: L1_AREA, L1_BMC, L2_AREA, L2_BMC, L3_AREA, L3_BMC, L4_AREA, L4_BMC
+- Store in:
+	    data = {'naam': LAST_NAME, 'gebdat': BIRTHDATE.strftime("%Y-%m-%d"), 'sexe': SEX, 'lengte': HEIGHT,'gewicht': WEIGHT,'etniciteit': ETHNICITY, 'identifier1': IDENTIFIER1, 'identifier2': IDENTIFIER2, 'scandatum': SCAN_DATE.strftime("%Y-%m-%d"),
+		'neckarea':Hip.NECK_AREA, 'neckbmc':Hip.NECK_BMC, 'trocharea':Hip.TROCH_AREA, 'trochbmc':Hip.TROCH_BMC, 'interarea': Hip.INTER_AREA, 'interbmc':Hip.INTER_BMC, 'totalarea':Hip.HTOT_AREA, 'totalbmc':Hip.HTOT_BMC, 'heuplr': Hip.ROI_TYPE (3=>'R',2=>'L'), 'heup_k_waarde':ScanAnalysis.K, 'heup_d_waarde':ScanAnalysis.D0,
+		'l1area':Spine.L1_AREA, 'l1bmc':Spine.L1_BMC, 'l2area':Spine.L2_AREA, 'l2bmc':Spine.L2_BMC, 'l3area':Spine.L3_AREA, 'l3bmc':Spine.L3_BMC, 'l4area':Spine.L4_AREA, 'l4bmc':Spine.L4_BMC, 'spine_k_waarde': ScanAnalysis.K, 'spine_d_waarde':ScanAnalysis.D0}
+ - Alle data velden worden samengevoegd in een array [] en dat is de inhoud van .json file
+ - Van elke patiënt is maar 1 data regel aanwezig. Bij meer gegevens altijd de laatste gebruiken.

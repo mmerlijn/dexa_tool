@@ -25,6 +25,7 @@ class AppConfig:
     store_done: bool = True
     cutoff_yy: int = 15
     dicom_batch_size: int = 12
+    incoming_dir: Path | None = None
 
 
 def load_config(ini_path: Path) -> AppConfig:
@@ -37,6 +38,9 @@ def load_config(ini_path: Path) -> AppConfig:
 
     exe_cfg = paths.get("mdb_export_exe", r"C:\mdbtools\mdb-export.exe").strip()
     exe_resolved = exe_cfg if Path(exe_cfg).exists() else (shutil.which("mdb-export.exe") or exe_cfg)
+    incoming_dir = paths.get("incoming_dir")
+    if incoming_dir is not None and not incoming_dir.strip():
+        raise ValueError("incoming_dir mag niet leeg zijn.")
 
     return AppConfig(
         watch_dir=Path(paths["watch_dir"]),
@@ -56,6 +60,7 @@ def load_config(ini_path: Path) -> AppConfig:
         store_done=settings.getboolean("store_done", fallback=True),
         cutoff_yy=settings.getint("cutoff_yy", fallback=15),
         dicom_batch_size=settings.getint("dicom_batch_size", fallback=12),
+        incoming_dir=Path(incoming_dir.strip()) if incoming_dir is not None else None,
     )
 
 

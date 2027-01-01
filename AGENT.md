@@ -14,6 +14,7 @@
   - `uploader.py` — API-calls (`post_json`, `post_dicom_batch`), multipart-veld `images[]`, `metadata`-JSON, `finalize_file`.
   - `pipeline.py` — Orkestratie van de 4 stappen, chunking van DICOM-batches, per-batch finaliseren en opruimen van `tmp/dicom_png` in `finally:`.
   - `gui.py` — Tkinter-GUI (`DexaApp`), achtergrondthread/queue-logging, **Format en verstuur** en **Open log** (`notepad.exe`).
+  - `copy.py` - Kopieert bestanden van incoming_dir naar watch_dir
 
 ## Kritieke afspraken (niet breken)
 1. **Multipart-contract met Laravel 13:**
@@ -33,11 +34,6 @@
 - Behoud de modulaire scheiding tussen GUI (`gui.py`), orkestratie (`pipeline.py`) en I/O (`uploader.py`, `converter_dicom.py`).
 - Controleer bij wijzigingen aan `AppConfig` altijd backwards-compatibility met bestaande `config.ini`-bestanden (defaults/fallbacks).
 - Verifieer na wijzigingen: syntax/imports, een testrun met meerdere DICOM's met gelijk prefix, en de build (`pyinstaller`).
-
-## Dicom to PNG
- - Indien afbeelding hoogte minder is dan 1500 moet de afbeelding bijgesneden worden -> crop_box = (11, 174, 1170, 1060)
- - Volgende velden moeten uit Dicom worden uitgelezen: PatientName, PatientID, PatientBirthDate, BodyPartExamined, SOPInstanceUID, AccessionNumber, Modality, StudyDate, StudyTime
- - De uitgelezen Dicom data moet geplaats worden in 'metadata' hetgeen moet worden meegstuurd naar de server.
 
 ## mdb naar CSV naar json
 - Belangrijke velden uit mdb zijn:

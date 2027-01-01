@@ -2,6 +2,7 @@ import queue
 from pathlib import Path
 
 from dexa_tool.config import load_config, setup_logger
+from dexa_tool.copy import copy_incoming_files
 from dexa_tool.converter import mdb_naar_json_in_watch
 from dexa_tool.uploader import finalize_file, is_dicom, post_dicom, post_json, post_dicom_batches
 import shutil
@@ -22,6 +23,14 @@ def _chunk_dicom_results(
 def format_en_verstuur(ini_path: Path, log_queue: queue.Queue[str] | None = None) -> tuple[int, int]:
     cfg = load_config(ini_path)
     logger = setup_logger(cfg, log_queue)
+
+    if cfg.incoming_dir is not None:
+        try:
+            copied = copy_incoming_files(cfg.incoming_dir, cfg.watch_dir)
+        except (OSError, ValueError):
+            logger.exception("Kopiëren van incoming_dir naar watch_dir mislukt.")
+            raise
+        logger.info("%d bestand(en) van incoming_dir naar watch_dir gekopieerd.", copied)
 
     for d in (cfg.watch_dir, cfg.done_dir, cfg.tmp_dir, cfg.log_dir):
         d.mkdir(parents=True, exist_ok=True)

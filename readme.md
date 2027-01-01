@@ -3,7 +3,11 @@
 Het exporteren van dexa afbeeldingen en getallen gebeurt in verschillende stappen.
 1. Na het analyseren worden de dexa afbeelingen en getallen geëxporteerd. Voor het exporteren van de afbeeldingen is het nodig dat de tool DCMTK actief is. De getallen kunnen op de gebruikelijke manier geëxporteerd worden naar een .mdb bestand.
 2. De geëxporteerde bestanden worden geuploadet via de 'Dexa Tool' om deze goed te laten werken is het van belang dat de config.ini goed is ingesteld. Hierin kan oa worden aangegeven waar de bestanden moeten worden gelezen.
-3. Met de 'Format en verstuur' button kunnen de bestanden naar de webserver verzonden worden. 
+3. Met de 'Format en verstuur' button kunnen de bestanden naar de webserver verzonden worden.
+   Als `incoming_dir` is ingesteld, worden eerst de bestanden uit deze map naar `watch_dir`
+   gekopieerd en na een succesvolle kopie uit `incoming_dir` verwijderd. Bestaande bestanden
+   in `watch_dir` worden overschreven; bij een fout stopt de verwerking. Zonder
+   `incoming_dir` worden de bestanden rechtstreeks uit `watch_dir` verwerkt.
 
 
 ### Match van dexa getallen en plaatjes
@@ -18,6 +22,8 @@ Start mogelijkheden (let op case sensitive)
 ## MCDTK tool (verzamelen van Dicom bestanden)
 Op laptop installeren DCMTK
 -  op 32 bits systeem werkt de 3.60 versie prima, dit is hier te downloaden https://dicom.offis.de/download/dcmtk/dcmtk360/bin/
+
+Op 64 bit systemen kan de nieuwste versie 3.7.1 gebruikt worden
 
 Te nemen stappen
 Via CMD (elke keer opnieuw uitvoeren)
@@ -58,6 +64,7 @@ dexa_tool/
 ├── dexa_tool/
 │   ├── __init__.py
 │   ├── config.py            # INI laden + AppConfig + logging setup
+│   ├── copy.py              # Bestanden van incoming_dir naar watch_dir kopiëren
 │   ├── formatters.py        # Datums (m/d/y + eeuw), gewicht, ROI_TYPE, getallencheck
 │   ├── mdb_export.py        # Aanroep mdb-export.exe + kolomfiltering naar CSV
 │   ├── converter.py         # Bundelen op PATIENT_KEY, IVA filteren, JSON bouwen
